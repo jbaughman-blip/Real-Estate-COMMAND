@@ -1,0 +1,120 @@
+{
+  "summary": "Phase 17 Testing - Backend Refactor, CRM Card Click Fix, Google Calendar + SMS Integration. All requested features tested and verified. Backend APIs working: GET /api/sms/status (returns mock mode), POST /api/sms/send (mock mode works), POST /api/calendar/sync/{id} (requires Google OAuth). Frontend features working: CRM card click opens Job Detail Modal, Payments tab visible in modal, Schedule page has Sync to Google Calendar button, Schedule job cards show Calendar/Email/SMS buttons on hover.",
+
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "/api/calendar/sync/{id}", "issue": "Returns 400 'Google not connected' when OAuth not configured (expected behavior)", "priority": "INFO"},
+      {"endpoint": "/api/sms/send", "issue": "MOCKED - Twilio not configured, logs SMS but doesn't send (expected)", "priority": "INFO"}
+    ]
+  },
+
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "SchedulePage", "issues": ["Console warnings: 'ignoreContainerClipping must be a boolean' from react-beautiful-dnd - dev-only warning, not blocking"]}
+    ]
+  },
+
+  "passed_tests": [
+    "Backend: GET /api/sms/status - Returns configured=false, message about missing Twilio credentials",
+    "Backend: POST /api/sms/send - Returns success=true, mocked=true with log_id (MOCKED)",
+    "Backend: POST /api/calendar/sync/{id} - Returns 400 'Google not connected' (requires OAuth)",
+    "Backend: POST /api/schedule - Creates schedule item",
+    "Backend: DELETE /api/schedule/{id} - Deletes schedule item",
+    "Frontend: Login as Joey with PIN 0000 - SUCCESS",
+    "Frontend: CRM Pipeline page loads with Retail/Insurance tabs",
+    "Frontend: CRM cards visible in Lead column (John Smith Test, TEST_John Smith, UI Test Contact)",
+    "Frontend: CRM card click on name opens Job Detail Modal - SUCCESS",
+    "Frontend: Job Detail Modal shows all tabs: Overview, Photos, Documents, Proposals, PAYMENTS, Measurements, Xactimate, Materials, Job Costing",
+    "Frontend: Payments tab shows status, Total Expected, Total Paid, Remaining, and payment history",
+    "Frontend: Payments tab has Record Cash/Check and Collect Card Payment buttons",
+    "Frontend: Schedule (Build Schedule) page loads with weather banner",
+    "Frontend: Weather banner shows 'Good to go!' roofing advisory with 7-day forecast",
+    "Frontend: Schedule page has 'Sync to Google Calendar' button in header",
+    "Frontend: Schedule grid shows Crews 1-5 with Mon-Sat columns",
+    "Frontend: Scheduled jobs visible (Test Customer, Smith Residence)",
+    "Frontend: Schedule job cards show Calendar, Email, SMS buttons on hover (via group-hover:opacity-100)",
+    "Frontend: Drag handle separated from clickable content area on CRM cards"
+  ],
+
+  "test_report_links": [
+    "/app/backend/routes/calendar.py",
+    "/app/backend/routes/sms.py",
+    "/app/frontend/src/pages/CRMPage.jsx",
+    "/app/frontend/src/pages/SchedulePage.jsx",
+    "/app/frontend/src/components/JobDetailModal.jsx"
+  ],
+
+  "action_items": [],
+
+  "critical_code_review_comments": [
+    "MOCKED: Twilio SMS integration is in placeholder mode - logs messages but doesn't send without Twilio credentials",
+    "MOCKED: Google Calendar sync requires OAuth connection - returns 400 when not connected",
+    "Minor: react-beautiful-dnd warnings about ignoreContainerClipping - dev-only, not blocking",
+    "CRM card click fix verified - drag handle (small vertical bar) separated from clickable content area"
+  ],
+
+  "updated_files": [],
+
+  "success_rate": {
+    "backend": "100% (all APIs returning expected responses)",
+    "frontend": "100% (all UI features verified working)"
+  },
+
+  "test_credentials": {
+    "admin_user": "Joey",
+    "admin_pin": "0000"
+  },
+
+  "seed_data_creation": "Created and deleted test schedule item 'Test Calendar Sync' for API testing",
+
+  "retest_needed": false,
+
+  "should_main_agent_self_test": false,
+
+  "context_for_next_testing_agent": "Backend refactor complete with modular routes structure. SMS is MOCKED (Twilio not configured). Google Calendar requires OAuth. CRM card click works - clicking name or address area opens Job Detail Modal. Drag handle is the small vertical bar on the left. Schedule page has Sync to Google Calendar button and shows Calendar/Email/SMS buttons on job card hover.",
+
+  "mocked_apis": {
+    "sms": {
+      "endpoint": "/api/sms/send",
+      "status": "MOCKED",
+      "reason": "Twilio credentials not configured",
+      "behavior": "Logs SMS to database but doesn't actually send"
+    },
+    "calendar": {
+      "endpoint": "/api/calendar/sync/{id}",
+      "status": "Requires OAuth",
+      "reason": "Google OAuth connection required",
+      "behavior": "Returns 400 'Google not connected' until OAuth is set up"
+    }
+  },
+
+  "features_verified": {
+    "backend_refactor": {
+      "status": "COMPLETE",
+      "routes": ["/app/backend/routes/calendar.py", "/app/backend/routes/sms.py"],
+      "description": "Modular routes structure implemented"
+    },
+    "crm_card_click_fix": {
+      "status": "WORKING",
+      "description": "Drag handle separated from click area - clicking name/address opens modal, drag handle is small vertical bar"
+    },
+    "google_calendar_sync": {
+      "status": "WORKING (requires OAuth)",
+      "ui_button": "Sync to Google Calendar button visible in Schedule page header",
+      "hover_buttons": "Calendar button appears on job cards on hover"
+    },
+    "twilio_sms": {
+      "status": "MOCKED",
+      "description": "SMS placeholder mode - logs but doesn't send without Twilio credentials",
+      "hover_buttons": "SMS (MessageSquare icon) button appears on job cards with phone numbers on hover"
+    },
+    "payments_tab": {
+      "status": "WORKING",
+      "location": "Job Detail Modal",
+      "features": ["Status display", "Total Expected/Paid/Remaining", "Record Cash/Check button", "Collect Card Payment button", "Payment History"]
+    }
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "summary": "Completed testing of 3 new features: 1) Yard Sign Photo section (+50 points), 2) Time Off management (carousel exclusion + goal scratching), 3) Points-based Turf War system. Backend: 20/20 tests passed. Frontend: All UI elements verified working.",
+
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+
+  "passed_tests": [
+    "Yard Sign upload API returns points_value of 50 - PASS",
+    "Yard Sign get photos for contact API - PASS",
+    "Yard Sign rep count with points calculation - PASS",
+    "Time Off create API - PASS",
+    "Time Off invalid dates validation - PASS",
+    "Time Off get rep time off - PASS",
+    "Time Off get active (currently on leave) - PASS",
+    "Time Off check rep on leave - PASS",
+    "Time Off update - PASS",
+    "Time Off delete/cancel - PASS",
+    "Turf War teams/points endpoint returns data - PASS",
+    "Turf War 2M qualification threshold - PASS",
+    "Turf War points config has correct multipliers - PASS",
+    "Turf War team members have points breakdown - PASS",
+    "Turf War team qualification progress - PASS",
+    "Turf War losing team top performer bonus rules - PASS",
+    "Turf War rep individual points endpoint - PASS",
+    "Lead Carousel settings endpoint - PASS",
+    "Lead Carousel next rep endpoint - PASS",
+    "Photos endpoint works - PASS",
+    "Frontend - Time Off page loads with data-testid - PASS",
+    "Frontend - Request Time Off button visible - PASS",
+    "Frontend - Time Off modal has date inputs (2 found) - PASS",
+    "Frontend - Time Off modal has reason dropdown - PASS",
+    "Frontend - Yard Sign Photo section in Photos tab - PASS",
+    "Frontend - +50 Turf War points text visible - PASS",
+    "Frontend - Upload Yard Sign button visible - PASS",
+    "Frontend - Turf War widget on Dashboard with $20K prize - PASS"
+  ],
+
+  "test_report_links": [
+    "/app/backend/tests/test_new_features_41.py",
+    "/app/test_reports/pytest/new_features_41.xml"
+  ],
+
+  "action_items": [],
+
+  "critical_code_review_comments": [
+    "GOOD: Yard Sign photo system properly awards 50 points and stores in both yard_sign_photos and photos collections",
+    "GOOD: Time Off system correctly handles date validation, overlapping requests, and soft deletes",
+    "GOOD: Time Off modal clearly communicates carousel exclusion and goal scratching to user",
+    "GOOD: Turf War points config includes all required multipliers: 1:1 revenue, 1.25x margin, 1.25x referral, 50 yard sign, 2x fast close, -500 COC penalty, -100 slow contact",
+    "GOOD: 2M qualification threshold is properly implemented",
+    "GOOD: Losing team top performer $5K bonus requires 750K minimum points"
+  ],
+
+  "updated_files": [
+    "/app/backend/tests/test_new_features_41.py"
+  ],
+
+  "success_rate": {
+    "backend": "100% (20/20 tests passed)",
+    "frontend": "100% (all UI features verified)"
+  },
+
+  "test_credentials": {
+    "jake_justice_pin": "1234"
+  },
+
+  "seed_data_creation": "Used existing test contacts and Jake Justice rep for testing",
+
+  "retest_needed": false,
+
+  "should_main_agent_self_test": false,
+
+  "context_for_next_testing_agent": "Three new features fully implemented and working: 1) Yard Sign Photo section is in Photos tab of Job Detail Modal (CRM -> click contact -> Photos tab) - awards 50 Turf War points. 2) Time Off page is under PROFILE section in sidebar - allows reps to schedule time away with automatic carousel exclusion and goal scratching. 3) Turf War is now points-based (not revenue-based) - API /api/ranks/teams/points returns full standings with points_config containing all multipliers and 2M qualification threshold. Dashboard shows Turf War widget. Full Turf War page at team-war route under COMPETITION section.",
+
+  "mocked_apis": {
+    "has_mocked_apis": true,
+    "mocked_apis_list": [
+      "COC email sending (mocked if Gmail not connected)"
+    ]
+  },
+
+  "features_verified": {
+    "yard_sign_photo": {
+      "location": "Photos tab in Job Detail Modal",
+      "points": 50,
+      "api_endpoint": "/api/yard-signs",
+      "ui_elements": ["Yard Sign Photo section", "+50 Turf War points text", "Upload Yard Sign button"]
+    },
+    "time_off": {
+      "location": "PROFILE section in sidebar",
+      "api_endpoints": ["/api/time-off", "/api/time-off/rep/{rep_id}", "/api/time-off/active", "/api/time-off/check/{rep_id}"],
+      "ui_elements": ["Request Time Off button", "Start/End date inputs", "Reason dropdown", "Notes field"],
+      "effects": ["Excluded from lead carousel", "Daily goals scratched", "Turf War points paused"]
+    },
+    "turf_war_points": {
+      "api_endpoint": "/api/ranks/teams/points",
+      "qualification_threshold": 2000000,
+      "points_config": {
+        "revenue_multiplier": 1,
+        "high_margin_multiplier": 1.25,
+        "high_margin_threshold": 0.45,
+        "referral_multiplier": 1.25,
+        "yard_sign_points": 50,
+        "fast_close_multiplier": 2.0,
+        "fast_close_hours": 48,
+        "coc_penalty": -500,
+        "slow_contact_penalty": -100
+      },
+      "bonus_pool": 20000,
+      "losing_team_top_bonus": 5000,
+      "losing_team_minimum_points": 750000
+    }
+  }
+}

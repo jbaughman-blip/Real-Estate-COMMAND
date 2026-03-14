@@ -1,0 +1,318 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --background: 240 10% 3.9%;
+        --foreground: 0 0% 98%;
+        --card: 240 5% 7%;
+        --card-foreground: 0 0% 98%;
+        --popover: 240 10% 3.9%;
+        --popover-foreground: 0 0% 98%;
+        --primary: 14 79% 57%;
+        --primary-foreground: 0 0% 98%;
+        --secondary: 36 100% 50%;
+        --secondary-foreground: 240 10% 3.9%;
+        --muted: 240 5% 16%;
+        --muted-foreground: 240 5% 65%;
+        --accent: 240 5% 16%;
+        --accent-foreground: 0 0% 98%;
+        --destructive: 0 62.8% 30.6%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 240 5% 16%;
+        --input: 240 5% 16%;
+        --ring: 14 79% 57%;
+        --chart-1: 14 79% 57%;
+        --chart-2: 36 100% 50%;
+        --chart-3: 240 5% 45%;
+        --chart-4: 14 79% 70%;
+        --chart-5: 36 100% 65%;
+        --radius: 0.5rem;
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: 
+        radial-gradient(ellipse at top left, rgba(232, 86, 58, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at bottom right, rgba(245, 158, 11, 0.06) 0%, transparent 50%),
+        linear-gradient(135deg, #0a0a0c 0%, #111114 50%, #0d0d10 100%);
+    background-attachment: fixed;
+    color: #fafafa;
+    min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+}
+
+code {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* Noise texture overlay */
+.noise-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #18181b;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #3f3f46;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #E8563A;
+}
+
+/* KPI Label - Global style for all stat/metric labels */
+.kpi-label {
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    color: #B0B8C4 !important;
+    margin-top: 10px !important;
+    line-height: 1.2;
+}
+
+/* Logo with orange gradient border */
+.logo-bordered {
+    padding: 4px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(232, 86, 58, 0.8), rgba(245, 158, 11, 0.8), rgba(234, 88, 12, 0.8));
+    box-shadow: 0 0 20px rgba(232, 86, 58, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+}
+
+.logo-bordered img {
+    border-radius: 12px;
+    background: #18181b;
+}
+
+/* Glass card effect - static border */
+.glass-card {
+    background: rgba(24, 24, 27, 0.6);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(232, 86, 58, 0.3);
+    box-shadow: 0 0 8px rgba(232, 86, 58, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.glass-card:hover {
+    border-color: rgba(232, 86, 58, 0.5);
+    box-shadow: 0 0 15px rgba(232, 86, 58, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Slow flame flicker animation - ONLY for CRM job cards */
+@keyframes flame-flicker-slow {
+    0% {
+        border-color: rgba(232, 86, 58, 0.3);
+        box-shadow: 0 0 8px rgba(232, 86, 58, 0.08);
+    }
+    25% {
+        border-color: rgba(245, 158, 11, 0.4);
+        box-shadow: 0 0 12px rgba(245, 158, 11, 0.12);
+    }
+    50% {
+        border-color: rgba(220, 118, 51, 0.45);
+        box-shadow: 0 0 14px rgba(220, 118, 51, 0.15);
+    }
+    75% {
+        border-color: rgba(192, 57, 43, 0.35);
+        box-shadow: 0 0 10px rgba(192, 57, 43, 0.1);
+    }
+    100% {
+        border-color: rgba(232, 86, 58, 0.3);
+        box-shadow: 0 0 8px rgba(232, 86, 58, 0.08);
+    }
+}
+
+/* CRM Job Card flame border - slow flicker */
+.crm-job-card {
+    border: 1px solid rgba(232, 86, 58, 0.3);
+    box-shadow: 0 0 8px rgba(232, 86, 58, 0.08);
+    animation: flame-flicker-slow 6s ease-in-out infinite;
+}
+
+.crm-job-card:nth-child(2n) {
+    animation-delay: 1s;
+}
+
+.crm-job-card:nth-child(3n) {
+    animation-delay: 2s;
+}
+
+.crm-job-card:nth-child(4n) {
+    animation-delay: 3s;
+}
+
+.crm-job-card:hover {
+    border-color: rgba(232, 86, 58, 0.5);
+    box-shadow: 0 0 16px rgba(232, 86, 58, 0.2);
+}
+
+/* Static flame border for non-CRM cards */
+.flame-border {
+    border: 1px solid rgba(232, 86, 58, 0.3);
+    box-shadow: 0 0 8px rgba(232, 86, 58, 0.08);
+}
+
+.flame-border:hover {
+    border-color: rgba(232, 86, 58, 0.5);
+    box-shadow: 0 0 15px rgba(232, 86, 58, 0.15);
+}
+
+/* Gradient text */
+.gradient-text {
+    background: linear-gradient(135deg, #E8563A 0%, #FF8F00 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Glow effect */
+.glow {
+    box-shadow: 0 0 20px rgba(232, 86, 58, 0.3);
+}
+
+.glow-amber {
+    box-shadow: 0 0 20px rgba(255, 143, 0, 0.3);
+}
+
+/* Tier gradients */
+.tier-bronze {
+    background: linear-gradient(135deg, #CD7F32 0%, #8B4513 100%);
+}
+
+.tier-silver {
+    background: linear-gradient(135deg, #C0C0C0 0%, #A8A8A8 100%);
+}
+
+.tier-gold {
+    background: linear-gradient(135deg, #FFD700 0%, #FDB931 100%);
+}
+
+.tier-platinum {
+    background: linear-gradient(135deg, #E5E4E2 0%, #FFFFFF 100%);
+}
+
+/* Animation utilities */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse-glow {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(232, 86, 58, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 40px rgba(232, 86, 58, 0.5);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.shimmer {
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+}
+
+/* Hot streak fire effect */
+.hot-streak {
+    position: relative;
+}
+
+.hot-streak::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 12px;
+    height: 12px;
+    background: linear-gradient(135deg, #FF8F00, #E8563A);
+    border-radius: 50%;
+    animation: pulse-glow 1s ease-in-out infinite;
+}
+
+/* Progress bar animation */
+.progress-bar-animated {
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-bar-animated::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    animation: shimmer 2s infinite;
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+@layer base {
+    [data-debug-wrapper="true"] {
+        display: contents !important;
+    }
+}

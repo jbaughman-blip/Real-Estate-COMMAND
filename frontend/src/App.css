@@ -1,0 +1,285 @@
+/* Firestone Restorations - App Styles */
+
+/* Bottom navigation for mobile */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(9, 9, 11, 0.95);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    z-index: 50;
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Tab item hover and active states */
+.tab-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 4px;
+    color: #71717a;
+    font-size: 10px;
+    transition: color 0.2s ease;
+}
+
+.tab-item:hover {
+    color: #a1a1aa;
+}
+
+.tab-item.active {
+    color: #E8563A;
+}
+
+.tab-item.active svg {
+    filter: drop-shadow(0 0 8px rgba(232, 86, 58, 0.5));
+}
+
+/* Stat card with gradient border */
+.stat-card {
+    position: relative;
+    background: #18181b;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid #fbbf24;
+    box-shadow: 0 0 20px rgba(251, 191, 36, 0.15), inset 0 1px 0 rgba(255,255,255,0.05);
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #E8563A, #FF8F00);
+}
+
+/* Progress ring */
+.progress-ring {
+    transform: rotate(-90deg);
+}
+
+.progress-ring-circle {
+    transition: stroke-dashoffset 1s ease-out;
+}
+
+/* Leaderboard row animation */
+.leaderboard-row {
+    opacity: 0;
+    animation: fade-in-up 0.5s ease-out forwards;
+}
+
+.leaderboard-row:nth-child(1) { animation-delay: 0.1s; }
+.leaderboard-row:nth-child(2) { animation-delay: 0.2s; }
+.leaderboard-row:nth-child(3) { animation-delay: 0.3s; }
+.leaderboard-row:nth-child(4) { animation-delay: 0.4s; }
+.leaderboard-row:nth-child(5) { animation-delay: 0.5s; }
+.leaderboard-row:nth-child(6) { animation-delay: 0.6s; }
+
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* VS Card for arena challenges */
+.vs-card {
+    position: relative;
+    background: linear-gradient(135deg, #18181b 0%, #27272a 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.vs-badge {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, #E8563A, #FF8F00);
+    color: white;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    z-index: 10;
+    box-shadow: 0 0 30px rgba(232, 86, 58, 0.5);
+}
+
+/* Achievement badge glow */
+.achievement-badge {
+    position: relative;
+}
+
+.achievement-badge.unlocked::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    background: linear-gradient(135deg, #E8563A, #FF8F00);
+    border-radius: inherit;
+    z-index: -1;
+    filter: blur(12px);
+    opacity: 0.5;
+}
+
+/* XP bar */
+.xp-bar {
+    height: 8px;
+    background: #27272a;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.xp-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #E8563A, #FF8F00);
+    border-radius: 4px;
+    transition: width 1s ease-out;
+}
+
+/* Schedule grid cell */
+.schedule-cell {
+    min-height: 80px;
+    background: #18181b;
+    border: 1px solid #27272a;
+    border-radius: 8px;
+    padding: 8px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.schedule-cell:hover {
+    border-color: #E8563A;
+    background: #1f1f23;
+}
+
+.schedule-cell.has-job {
+    border-left: 3px solid #E8563A;
+}
+
+/* Job type colors */
+.job-type-new {
+    background: rgba(232, 86, 58, 0.2);
+    border-color: #E8563A;
+}
+
+.job-type-repair {
+    background: rgba(255, 143, 0, 0.2);
+    border-color: #FF8F00;
+}
+
+.job-type-insurance {
+    background: rgba(59, 130, 246, 0.2);
+    border-color: #3B82F6;
+}
+
+/* Copy button animation */
+.copy-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.copy-btn::after {
+    content: 'Copied!';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #E8563A;
+    color: white;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+}
+
+.copy-btn.copied::after {
+    transform: translateY(0);
+}
+
+/* Gallery image hover */
+.gallery-image {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.gallery-image img {
+    transition: transform 0.3s ease;
+}
+
+.gallery-image:hover img {
+    transform: scale(1.05);
+}
+
+.gallery-image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.gallery-image:hover .gallery-image-overlay {
+    opacity: 1;
+}
+
+/* Commission tier badges */
+.commission-tier {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Motivational quote card */
+.quote-card {
+    background: linear-gradient(135deg, rgba(232, 86, 58, 0.1) 0%, rgba(255, 143, 0, 0.1) 100%);
+    border: 1px solid rgba(232, 86, 58, 0.3);
+    border-radius: 16px;
+    padding: 24px;
+    position: relative;
+}
+
+.quote-card::before {
+    content: '"';
+    position: absolute;
+    top: -10px;
+    left: 20px;
+    font-size: 80px;
+    font-family: 'Outfit', sans-serif;
+    color: rgba(232, 86, 58, 0.3);
+    line-height: 1;
+}
+
+/* Input focus glow */
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(232, 86, 58, 0.3);
+}
+
+/* Button press effect */
+.btn-press {
+    transition: transform 0.1s ease;
+}
+
+.btn-press:active {
+    transform: scale(0.97);
+}
+
+/* Hide scrollbar for horizontal scroll */
+.hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+    display: none;
+}
